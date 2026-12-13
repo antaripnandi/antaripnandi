@@ -1,16 +1,24 @@
-## Hi there 👋
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/desk-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/desk-light.svg" />
+    <img src="./assets/desk-dark.svg" alt="Live student desk overview for @antaripnandi" width="100%" />
+  </picture>
 
-<!--
-**antaripnandi/antaripnandi** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+  <br />
 
-Here are some ideas to get you started:
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
+    <img src="./assets/projects-dark.svg" alt="Recently active repositories for @antaripnandi" width="100%" />
+  </picture>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+  <p>
+    <!-- PROJECTS:START -->
+    <!-- PROJECTS:END -->
+  </p>
+
+  <sub>
+    Sky, lighting, commit pulse, language mix, and recent repositories update automatically every 6 hours via <a href="./scripts/generate.py">scripts/generate.py</a> and GitHub Actions — nothing hardcoded.
+  </sub>
+</div>
