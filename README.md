@@ -15,8 +15,8 @@
 
   <p>
     <!-- PROJECTS:START -->
-[Arcis](https://github.com/antaripnandi/Arcis) · [poppy](https://github.com/antaripnandi/poppy) · [Portfolio](https://github.com/antaripnandi/Portfolio) · [Sakido](https://github.com/antaripnandi/Sakido)
-<!-- PROJECTS:END -->
+    <a href="https://github.com/antaripnandi/Arcis">Arcis</a> &middot; <a href="https://github.com/antaripnandi/poppy">poppy</a> &middot; <a href="https://github.com/antaripnandi/Portfolio">Portfolio</a> &middot; <a href="https://github.com/antaripnandi/Sakido">Sakido</a>
+    <!-- PROJECTS:END -->
   </p>
 
   <sub>

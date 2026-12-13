@@ -599,8 +599,9 @@ def update_readme(data: dict) -> None:
     if not README.exists():
         return
     content = README.read_text(encoding="utf-8")
-    links = " · ".join(
-        f'[{p["name"]}]({p["url"]})' for p in data["projects"][:4]
+    links = " &middot; ".join(
+        f'<a href="{html.escape(p["url"])}">{html.escape(p["name"])}</a>'
+        for p in data["projects"][:4]
     )
     block = f"<!-- PROJECTS:START -->\n{links}\n<!-- PROJECTS:END -->"
     updated = re.sub(
