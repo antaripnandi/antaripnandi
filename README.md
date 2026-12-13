@@ -15,7 +15,8 @@
 
   <p>
     <!-- PROJECTS:START -->
-    <!-- PROJECTS:END -->
+[Arcis](https://github.com/antaripnandi/Arcis) · [poppy](https://github.com/antaripnandi/poppy) · [Portfolio](https://github.com/antaripnandi/Portfolio) · [Sakido](https://github.com/antaripnandi/Sakido)
+<!-- PROJECTS:END -->
   </p>
 
   <sub>
