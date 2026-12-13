@@ -31,7 +31,7 @@ I spend most of my time building software I actually want to use every day — n
 
 ### 🏙️ Living 3D Campus
 
-<sub>Every building represents one of my GitHub repositories — footprint scales with codebase size (KB), height grows uncapped at +1 floor per 5 commits, and the campus updates automatically every 6 hours.</sub>
+<sub>Every building represents one of my GitHub repositories — footprint scales with codebase size (KB), height grows uncapped at +1 floor per 5 commits (15 per floor after 50), and the campus updates automatically every 6 hours.</sub>
 
 <div align="center">
   <picture>
