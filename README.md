@@ -29,6 +29,12 @@ I spend most of my time building software I actually want to use every day — n
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
+### 📊 GitHub Stats
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=antaripnandi&theme=transparent&border_radius=8&ring=F59E0B&fire=F59E0B&currStreakNum=E5E7EB&sideNums=E5E7EB&currStreakLabel=9CA3AF&sideLabels=9CA3AF&dates=6B7280&stroke=30363D&border=30363D" alt="GitHub Streak Stats" />
+</div>
+
 ### 🏙️ Living 3D Campus
 
 <sub>Every building represents one of my GitHub repositories — footprint scales with codebase size (KB), height grows uncapped at +1 floor per 5 commits (15 per floor after 50), and the campus updates automatically every 6 hours.</sub>
@@ -47,10 +53,4 @@ I spend most of my time building software I actually want to use every day — n
 <!-- PROJECTS:END -->
     </sub>
   </p>
-</div>
-
-### 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=antaripnandi&theme=transparent&border_radius=8&ring=F59E0B&fire=F59E0B&currStreakNum=E5E7EB&sideNums=E5E7EB&currStreakLabel=9CA3AF&sideLabels=9CA3AF&dates=6B7280&stroke=30363D&border=30363D" alt="GitHub Streak Stats" />
 </div>
