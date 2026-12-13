@@ -531,8 +531,9 @@ def draw_unique_building(
     label_svg = ""
     if label:
         top_pt = iso(x + w * 0.5, y + d * 0.5, top_z + 0.30)
-        short = html.escape(label[:14] + ("…" if len(label) > 14 else ""))
-        tw = max(36, len(short) * 5.2 + 10)
+        trimmed = label[:14]
+        short = html.escape(trimmed) + ("&#8230;" if len(label) > 14 else "")
+        tw = max(36, (len(trimmed) + (1 if len(label) > 14 else 0)) * 5.2 + 10)
         label_svg = (
             f'<rect x="{top_pt[0] - tw/2:.1f}" y="{top_pt[1] - 14:.1f}" width="{tw:.1f}" height="13.5" rx="3" fill="{p["tag_bg"]}" fill-opacity="0.88" stroke="{accent}" stroke-width="0.8"/>'
             f'<text x="{top_pt[0]:.1f}" y="{top_pt[1] - 4.6:.1f}" text-anchor="middle" class="tag">{short}</text>'
@@ -801,9 +802,9 @@ def render_campus_svg(data: dict, dark: bool) -> str:
 def update_readme(data: dict) -> None:
     if not README.exists():
         return
-    links = " &nbsp;&nbsp; ".join(
+    links = " &nbsp;·&nbsp; ".join(
         f'<a href="{html.escape(b["url"])}">{html.escape(b["name"])}</a>'
-        for b in data["buildings"][:6]
+        for b in data["buildings"]
     )
     block = f"<!-- PROJECTS:START -->\n{links}\n<!-- PROJECTS:END -->"
     updated = re.sub(

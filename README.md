@@ -1,10 +1,16 @@
 ### Antarip Nandi
 
-B.Tech CSE (AI & ML) undergraduate at SRMIST, India. I build native Windows desktop utilities, full-stack web apps, and JVM game mods (20,000+ downloads on Modrinth).
+B.Tech Computer Science & Engineering (AI & ML) undergraduate at **SRM Institute of Science and Technology** (Chennai / Siliguri, India).
 
-[antarip.in](https://antarip.in) &nbsp;&nbsp; [Modrinth](https://modrinth.com/user/antarip) &nbsp;&nbsp; [bantarip4@gmail.com](mailto:bantarip4@gmail.com)
+I spend most of my time building software I actually want to use every day — native Windows desktop tools like **[Arcis](https://github.com/antaripnandi/Arcis)** (a Rust/Win32 radial launcher) and **[Poppy](https://github.com/antaripnandi/poppy)** (a dynamic productivity notch in Python/PySide6), full-stack student apps like **[Sakido](https://github.com/antaripnandi/Sakido)** (React, TypeScript, Supabase, Google Calendar sync), AI/ML experiments, and Minecraft Fabric/NeoForge mods with **20,000+ downloads on Modrinth**.
 
-<br />
+**Core stack:** Rust · Python · TypeScript · Java · React · Win32 / PySide6 · Supabase · Linux
+
+[antarip.in](https://antarip.in) &nbsp;&nbsp;·&nbsp;&nbsp; [Modrinth](https://modrinth.com/user/antarip) &nbsp;&nbsp;·&nbsp;&nbsp; [bantarip4@gmail.com](mailto:bantarip4@gmail.com)
+
+---
+
+<sub>Every building below represents one of my GitHub repositories — footprint scales with codebase size, height scales with commits, and the campus grows automatically every 6 hours.</sub>
 
 <div align="center">
   <picture>
@@ -14,8 +20,10 @@ B.Tech CSE (AI & ML) undergraduate at SRMIST, India. I build native Windows desk
   </picture>
 
   <p>
+    <sub>
     <!-- PROJECTS:START -->
-<a href="https://github.com/antaripnandi/Sakido">Sakido</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/poppy">poppy</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/Portfolio">Portfolio</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/netzwerk-trainer">netzwerk-trainer</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/traffic_sim">traffic_sim</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/bigger-shulker-boxes">bigger-shulker-boxes</a>
-<!-- PROJECTS:END -->
+    <a href="https://github.com/antaripnandi/Arcis">Arcis</a>
+    <!-- PROJECTS:END -->
+    </sub>
   </p>
 </div>
