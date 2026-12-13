@@ -4,13 +4,34 @@ B.Tech Computer Science & Engineering (AI & ML) undergraduate at **SRM Institute
 
 I spend most of my time building software I actually want to use every day — native Windows desktop tools like **[Arcis](https://github.com/antaripnandi/Arcis)** (a Rust/Win32 radial launcher) and **[Poppy](https://github.com/antaripnandi/poppy)** (a dynamic productivity notch in Python/PySide6), full-stack student apps like **[Sakido](https://github.com/antaripnandi/Sakido)** (React, TypeScript, Supabase, Google Calendar sync), AI/ML experiments, and Minecraft Fabric/NeoForge mods with **20,000+ downloads on Modrinth**.
 
-**Core stack:** Rust · Python · TypeScript · Java · React · Win32 / PySide6 · Supabase · Linux
+### 🌐 Socials
 
-[antarip.in](https://antarip.in) &nbsp;&nbsp;·&nbsp;&nbsp; [Modrinth](https://modrinth.com/user/antarip) &nbsp;&nbsp;·&nbsp;&nbsp; [bantarip4@gmail.com](mailto:bantarip4@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-antarip.in-111827?style=for-the-badge&logo=googlechrome&logoColor=white)](https://antarip.in)
+[![Modrinth](https://img.shields.io/badge/Modrinth-20k%2B%20Downloads-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/user/antarip)
+[![Email](https://img.shields.io/badge/Email-bantarip4%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:bantarip4@gmail.com)
 
----
+### 💻 Tech Stack
 
-<sub>Every building below represents one of my GitHub repositories — footprint scales with codebase size, height scales with commits, and the campus grows automatically every 6 hours.</sub>
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=sharp&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Qt](https://img.shields.io/badge/Qt%20%2F%20PySide6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
+### 🏙️ Living 3D Campus
+
+<sub>Every building represents one of my GitHub repositories — footprint scales with codebase size (KB), height grows uncapped at +1 floor per 5 commits, and the campus updates automatically every 6 hours.</sub>
 
 <div align="center">
   <picture>
@@ -26,4 +47,10 @@ I spend most of my time building software I actually want to use every day — n
 <!-- PROJECTS:END -->
     </sub>
   </p>
+</div>
+
+### 📊 GitHub Stats
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=antaripnandi&theme=transparent&border_radius=8&ring=F59E0B&fire=F59E0B&currStreakNum=E5E7EB&sideNums=E5E7EB&currStreakLabel=9CA3AF&sideLabels=9CA3AF&dates=6B7280&stroke=30363D&border=30363D" alt="GitHub Streak Stats" />
 </div>
