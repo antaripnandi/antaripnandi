@@ -128,7 +128,7 @@
 
   <!-- Real bio + student subtitle -->
   <text x="342" y="83" class="sans muted" font-size="13.5">just a guy doing random stuff</text>
-  <text x="342" y="106" class="mono muted" font-size="11.5">college student  ·  coding since 2020  ·  15:20 IST</text>
+  <text x="342" y="106" class="mono muted" font-size="11.5">college student  ·  coding since 2020  ·  15:22 IST</text>
 
   <!-- Divider -->
   <line x1="342" y1="124" x2="846" y2="124" stroke="#dfe3ef" stroke-width="1"/>
@@ -158,7 +158,7 @@
   <!-- Footer: Latest ship with blinking terminal cursor -->
   <text x="342" y="286" class="mono" fill="#171a24" font-size="12">
     <tspan class="accent">›</tspan> latest ship: <tspan font-weight="600">Arcis</tspan>
-    <tspan class="muted"> (Rust · updated 6m ago)</tspan>
+    <tspan class="muted"> (Rust · updated 7m ago)</tspan>
   </text>
   <rect x="836" y="275" width="7" height="14" rx="1.5" fill="#6f4ce6" class="cursor"/>
 </svg>
