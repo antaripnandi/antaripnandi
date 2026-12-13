@@ -19,6 +19,8 @@ import json
 import math
 import os
 import re
+import subprocess
+import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -27,9 +29,43 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 
-USER = os.environ.get("GITHUB_REPOSITORY_OWNER", "antaripnandi")
+
+def resolve_username() -> str:
+    if len(sys.argv) > 1 and sys.argv[1].strip():
+        return sys.argv[1].strip()
+    for key in ("GITHUB_USERNAME", "GITHUB_REPOSITORY_OWNER"):
+        val = os.environ.get(key, "").strip()
+        if val:
+            return val
+    try:
+        url = subprocess.check_output(
+            ["git", "-C", str(ROOT), "config", "--get", "remote.origin.url"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        m = re.search(r"github\.com[:/]([^/]+)/", url)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    raise SystemExit("Set GITHUB_USERNAME / GITHUB_REPOSITORY_OWNER or pass <username> as an argument.")
+
+
+def format_tz_label(offset_hours: float) -> str:
+    custom = os.environ.get("TZ_LABEL", "").strip()
+    if custom:
+        return custom
+    if offset_hours == 0:
+        return "UTC"
+    sign = "+" if offset_hours > 0 else "-"
+    total_min = int(round(abs(offset_hours) * 60))
+    hrs, mins = divmod(total_min, 60)
+    return f"UTC{sign}{hrs}:{mins:02d}" if mins else f"UTC{sign}{hrs}"
+
+
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
-TZ_OFFSET = float(os.environ.get("TZ_OFFSET_HOURS", "5.5"))
+TZ_OFFSET = float(os.environ.get("TZ_OFFSET_HOURS", "0"))
+TZ_LABEL = format_tz_label(TZ_OFFSET)
 
 # 20x20 isometric campus island in a 1040x620 viewport
 GRID_N = 20
@@ -154,8 +190,8 @@ MATS_LIGHT = [
 ]
 
 
-def api_request(url: str) -> tuple[object, dict[str, str]]:
-    headers = {"User-Agent": f"{USER}-campus", "Accept": "application/vnd.github+json"}
+def api_request(url: str, user: str) -> tuple[object, dict[str, str]]:
+    headers = {"User-Agent": f"{user}-campus", "Accept": "application/vnd.github+json"}
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
     req = urllib.request.Request(url, headers=headers)
@@ -164,21 +200,21 @@ def api_request(url: str) -> tuple[object, dict[str, str]]:
         return json.loads(resp.read().decode("utf-8")), hdrs
 
 
-def commit_count(repo_name: str) -> int:
+def commit_count(user: str, repo_name: str) -> int:
     try:
-        data, hdrs = api_request(f"https://api.github.com/repos/{USER}/{repo_name}/commits?per_page=1")
+        data, hdrs = api_request(f"https://api.github.com/repos/{user}/{repo_name}/commits?per_page=1", user)
         m = re.search(r'page=(\d+)>;\s*rel="last"', hdrs.get("link", ""))
         return int(m.group(1)) if m else (len(data) if isinstance(data, list) else 1)
     except Exception:
         return 1
 
 
-def collect_campus() -> dict:
+def collect_campus(user: str) -> dict:
     now_utc = datetime.now(timezone.utc)
     local_now = now_utc.astimezone(timezone(timedelta(hours=TZ_OFFSET)))
-    user, _ = api_request(f"https://api.github.com/users/{USER}")
+    user_info, _ = api_request(f"https://api.github.com/users/{user}", user)
     repos_raw, _ = api_request(
-        f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=pushed"
+        f"https://api.github.com/users/{user}/repos?per_page=100&type=owner&sort=pushed", user
     )
     # 1 building for EVERY public repository owned by the user (only exists if repo exists)
     own = [r for r in repos_raw if isinstance(r, dict)]
@@ -190,20 +226,20 @@ def collect_campus() -> dict:
         buildings.append(
             {
                 "name": r["name"],
-                "url": r.get("html_url", f"https://github.com/{USER}/{r['name']}"),
+                "url": r.get("html_url", f"https://github.com/{user}/{r['name']}"),
                 "lang": lang,
                 "accent": LANG_ACCENTS.get(lang, "#93a0b0"),
                 "size_kb": max(1, int(r.get("size", 1))),
-                "commits": commit_count(r["name"]),
+                "commits": commit_count(user, r["name"]),
                 "stars": int(r.get("stargazers_count", 0)),
             }
         )
     # Sort tallest & largest repos first so they occupy the back-most lots and never block smaller buildings
     buildings.sort(key=lambda b: (b["size_kb"] >= 5000, b["commits"] // 5, b["size_kb"]), reverse=True)
     return {
-        "login": user.get("login", USER),
+        "login": user_info.get("login", user),
         "total_repos": len(own),
-        "updated": local_now.strftime("%d %b %H:%M IST"),
+        "updated": local_now.strftime(f"%d %b %H:%M {TZ_LABEL}"),
         "buildings": buildings,
     }
 
@@ -831,8 +867,9 @@ def update_readme(data: dict) -> None:
 
 
 def main() -> None:
+    user = resolve_username()
     ASSETS.mkdir(parents=True, exist_ok=True)
-    data = collect_campus()
+    data = collect_campus(user)
     (ASSETS / "campus-dark.svg").write_text(render_campus_svg(data, dark=True), encoding="utf-8")
     (ASSETS / "campus-light.svg").write_text(render_campus_svg(data, dark=False), encoding="utf-8")
     update_readme(data)

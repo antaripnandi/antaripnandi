@@ -54,3 +54,12 @@ I spend most of my time building software I actually want to use every day — n
     </sub>
   </p>
 </div>
+
+<details>
+<summary><sub>Use this 3D Campus on your own GitHub profile (zero config)</sub></summary>
+
+1. Copy [`scripts/generate.py`](./scripts/generate.py) and [`.github/workflows/update-profile.yml`](./.github/workflows/update-profile.yml) into your own `<username>/<username>` profile repository.
+2. Add the `<picture>` block and `<!-- PROJECTS:START --><!-- PROJECTS:END -->` markers to your `README.md`.
+3. Enable **Actions** (with Read & Write workflow permissions) and run **Update 3D GitHub Campus** — it automatically detects your GitHub username, builds 1 unique building per public repo, and refreshes every 6 hours. *(Optional: set repository variables `TZ_OFFSET_HOURS` and `TZ_LABEL` for your local timezone.)*
+
+</details>

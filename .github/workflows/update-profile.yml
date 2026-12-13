@@ -1,11 +1,10 @@
-name: Update Live Student Desk
+name: Update 3D GitHub Campus
 
 on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
     paths:
       - "scripts/generate.py"
 
@@ -22,19 +21,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live profile SVGs
+      - name: Generate 3D campus SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
-          TZ_OFFSET_HOURS: "5.5"
+          # Optional: set repo variables TZ_OFFSET_HOURS (e.g. 5.5) and TZ_LABEL (e.g. IST)
+          TZ_OFFSET_HOURS: ${{ vars.TZ_OFFSET_HOURS || '0' }}
+          TZ_LABEL: ${{ vars.TZ_LABEL || '' }}
         run: python3 scripts/generate.py
 
-      - name: Commit updated profile
+      - name: Commit updated campus
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/ README.md
           if ! git diff --staged --quiet; then
-            git commit -m "chore: refresh live desk scene and GitHub telemetry"
+            git commit -m "chore: refresh 3D GitHub campus"
             git push
           fi
