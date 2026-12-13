@@ -528,15 +528,16 @@ def draw_unique_building(
             fill_in = p["tree_a"] if archetype == "courtyard_dorm" else left
             out.append(poly([iso(x + m, y + m, h + 0.03), iso(x + w - m, y + m, h + 0.03), iso(x + w - m, y + d - m, h + 0.03), iso(x + m, y + d - m, h + 0.03)], fill_in, accent, 0.8))
 
+    label_svg = ""
     if label:
-        top_pt = iso(x + w * 0.5, y + d * 0.5, top_z + 0.42)
-        short = html.escape(label[:18])
-        tw = max(44, len(short) * 6.2 + 14)
-        out.append(
-            f'<rect x="{top_pt[0] - tw/2:.1f}" y="{top_pt[1] - 17:.1f}" width="{tw:.1f}" height="16" rx="4" fill="{p["tag_bg"]}" fill-opacity="0.88" stroke="{accent}" stroke-width="0.9"/>'
-            f'<text x="{top_pt[0]:.1f}" y="{top_pt[1] - 6:.1f}" text-anchor="middle" class="tag">{short}</text>'
+        top_pt = iso(x + w * 0.5, y + d * 0.5, top_z + 0.30)
+        short = html.escape(label[:14] + ("…" if len(label) > 14 else ""))
+        tw = max(36, len(short) * 5.2 + 10)
+        label_svg = (
+            f'<rect x="{top_pt[0] - tw/2:.1f}" y="{top_pt[1] - 14:.1f}" width="{tw:.1f}" height="13.5" rx="3" fill="{p["tag_bg"]}" fill-opacity="0.88" stroke="{accent}" stroke-width="0.8"/>'
+            f'<text x="{top_pt[0]:.1f}" y="{top_pt[1] - 4.6:.1f}" text-anchor="middle" class="tag">{short}</text>'
         )
-    return "\n".join(out)
+    return "\n".join(out), label_svg
 
 
 def draw_iso_car_def(def_id: str, direction: str, body: str, dark: bool) -> str:
@@ -632,6 +633,7 @@ def draw_clouds(p: dict[str, str]) -> tuple[str, str]:
 def render_campus_svg(data: dict, dark: bool) -> str:
     p = palette(dark)
     items: list[tuple[float, str]] = []
+    labels: list[str] = []
 
     b_list = data["buildings"]
     max_commits = max((b["commits"] for b in b_list), default=1)
@@ -651,11 +653,11 @@ def render_campus_svg(data: dict, dark: bool) -> str:
         # Every repository gets a distinct archetype (cycle through all 23 unique archetypes)
         archetype = ARCHETYPES[idx % len(ARCHETYPES)]
         hval = int(hashlib.md5(b["name"].encode("utf-8")).hexdigest()[:6], 16)
-        label = b["name"] if idx < 6 else ""
         depth = (bx + w * 0.5) + (by + d * 0.5)
-        items.append(
-            (depth, draw_unique_building(p, dark, bx, by, w, d, h, archetype, label, b["accent"], hval % 997, idx))
-        )
+        b_svg, l_svg = draw_unique_building(p, dark, bx, by, w, d, h, archetype, b["name"], b["accent"], hval % 997, idx)
+        items.append((depth, b_svg))
+        if l_svg:
+            labels.append(l_svg)
 
     # Reusable <defs> symbols for optimized SVG size
     tree_def = (
@@ -770,7 +772,7 @@ def render_campus_svg(data: dict, dark: bool) -> str:
   <style><![CDATA[
     .title {{ font: 600 15.5px 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; fill: {p['title']}; }}
     .sub {{ font: 400 11px 'Cascadia Code', ui-monospace, Consolas, monospace; fill: {p['sub']}; }}
-    .tag {{ font: 600 9.5px 'Cascadia Code', ui-monospace, Consolas, monospace; fill: {p['tag_fg']}; }}
+    .tag {{ font: 600 8.2px 'Cascadia Code', ui-monospace, Consolas, monospace; fill: {p['tag_fg']}; }}
     @keyframes beacon {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
     @keyframes shimmer {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 0.18; }} }}
     .beacon {{ animation: beacon 2.4s ease-in-out infinite; }}
@@ -785,6 +787,7 @@ def render_campus_svg(data: dict, dark: bool) -> str:
   {draw_slab_and_roads(p)}
   {''.join(movers)}
   {''.join(frag for _, frag in items)}
+  {''.join(labels)}
   {cloud_svg}
 
   <text x="28" y="34" class="title">{login}</text>
