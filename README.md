@@ -7,7 +7,7 @@
 
   <p>
     <!-- PROJECTS:START -->
-    <a href="https://github.com/antaripnandi/Arcis">Arcis</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/poppy">poppy</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/Portfolio">Portfolio</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/Sakido">Sakido</a>
-    <!-- PROJECTS:END -->
+<a href="https://github.com/antaripnandi/Arcis">Arcis</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/poppy">poppy</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/Portfolio">Portfolio</a> &nbsp;&nbsp; <a href="https://github.com/antaripnandi/Sakido">Sakido</a>
+<!-- PROJECTS:END -->
   </p>
 </div>
