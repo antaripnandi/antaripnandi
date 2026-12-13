@@ -630,11 +630,26 @@ def draw_clouds(p: dict[str, str]) -> tuple[str, str]:
 
 
 def render_campus_svg(data: dict, dark: bool) -> str:
+    global OY
     p = palette(dark)
     items: list[tuple[float, str]] = []
     labels: list[str] = []
 
     b_list = data["buildings"]
+
+    # Uncapped floors: auto-expand SVG upward if tall skyscrapers rise near the header
+    OY = 148.0
+    min_top_y = 74.0
+    for idx, b in enumerate(b_list[: len(LOTS)]):
+        lx, ly, max_w, max_d = LOTS[idx]
+        floors = 1 + (b["commits"] // 5)
+        h = 0.95 + (floors - 1) * 0.78
+        top_y = iso(lx + max_w * 0.5, ly + max_d * 0.5, h + 2.2)[1] - 18.0
+        if top_y < min_top_y:
+            min_top_y = top_y
+    extra_h = max(0, math.ceil(74.0 - min_top_y))
+    OY = 148.0 + extra_h
+    svg_h = 620 + extra_h
 
     for idx, b in enumerate(b_list[: len(LOTS)]):
         lx, ly, max_w, max_d = LOTS[idx]
@@ -644,8 +659,8 @@ def render_campus_svg(data: dict, dark: bool) -> str:
         w = round(min(max_w, 0.72 + 2.88 * size_score), 2)
         d = round(min(max_d, 0.72 + 2.78 * size_score), 2)
 
-        # Absolute commit-to-floor scaling: +1 floor per 5 commits (1 floor min, 11 floors max)
-        floors = min(11, 1 + (b["commits"] // 5))
+        # Uncapped absolute commit-to-floor scaling: +1 floor per 5 commits
+        floors = 1 + (b["commits"] // 5)
         h = round(0.95 + (floors - 1) * 0.78, 2)
 
         bx = lx + (max_w - w) * 0.5
@@ -748,8 +763,8 @@ def render_campus_svg(data: dict, dark: bool) -> str:
     for lang in seen_langs[:6]:
         col = LANG_ACCENTS.get(lang, "#93a0b0")
         legend.append(
-            f'<rect x="{lx}" y="588" width="8" height="8" rx="1.5" fill="{col}"/>'
-            f'<text x="{lx + 13}" y="595" class="sub">{html.escape(lang)}</text>'
+            f'<rect x="{lx}" y="{svg_h - 32}" width="8" height="8" rx="1.5" fill="{col}"/>'
+            f'<text x="{lx + 13}" y="{svg_h - 25}" class="sub">{html.escape(lang)}</text>'
         )
         lx += 28 + len(lang) * 6.8
 
@@ -759,7 +774,7 @@ def render_campus_svg(data: dict, dark: bool) -> str:
     )
     updated = html.escape(data["updated"])
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" role="img" aria-label="Living 3D GitHub Campus for {login}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 {svg_h}" width="1040" height="{svg_h}" role="img" aria-label="Living 3D GitHub Campus for {login}">
   <defs>
     <radialGradient id="bgGlow" cx="50%" cy="46%" r="60%">
       <stop offset="0%" stop-color="{p['bg0']}"/>
@@ -783,7 +798,7 @@ def render_campus_svg(data: dict, dark: bool) -> str:
     }}
   ]]></style>
 
-  <rect width="1040" height="620" rx="16" fill="url(#bgGlow)"/>
+  <rect width="1040" height="{svg_h}" rx="16" fill="url(#bgGlow)"/>
   {draw_slab_and_roads(p)}
   {''.join(movers)}
   {''.join(frag for _, frag in items)}
