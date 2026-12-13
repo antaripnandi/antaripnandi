@@ -64,45 +64,43 @@ LANG_ACCENTS = {
 #   The other 8 blocks hold 28 non-overlapping building lots (ordered flagship-first).
 #   Only as many lots as actual repositories are populated!
 LOTS: list[tuple[float, float, float, float]] = [
-    # Center block (x: 7.1..12.9, y: 7.1..12.9) — 4 flagship lots
-    (7.2, 7.2, 2.5, 2.4),
-    (10.2, 7.2, 2.5, 2.4),
-    (7.2, 10.2, 2.5, 2.4),
-    (10.2, 10.2, 2.5, 2.4),
-    # North-Center block (x: 7.1..12.9, y: 0.7..4.9) — 4 lots
-    (7.2, 0.8, 2.5, 1.8),
-    (10.2, 0.8, 2.5, 1.8),
-    (7.2, 3.0, 2.5, 1.8),
-    (10.2, 3.0, 2.5, 1.8),
-    # North-West block (x: 0.7..4.9, y: 0.7..4.9) — 4 lots
-    (0.8, 0.8, 1.8, 1.8),
-    (3.0, 0.8, 1.8, 1.8),
-    (0.8, 3.0, 1.8, 1.8),
-    (3.0, 3.0, 1.8, 1.8),
-    # North-East block (x: 15.1..19.3, y: 0.7..4.9) — 4 lots
-    (15.2, 0.8, 1.8, 1.8),
-    (17.4, 0.8, 1.8, 1.8),
-    (15.2, 3.0, 1.8, 1.8),
-    (17.4, 3.0, 1.8, 1.8),
-    # Center-East block (x: 15.1..19.3, y: 7.1..12.9) — 4 lots
-    (15.2, 7.2, 1.8, 2.4),
-    (17.4, 7.2, 1.8, 2.4),
-    (15.2, 10.2, 1.8, 2.4),
-    (17.4, 10.2, 1.8, 2.4),
-    # South-Center block (x: 7.1..12.9, y: 15.1..19.3) — 4 lots
-    (7.2, 15.2, 2.5, 1.8),
-    (10.2, 15.2, 2.5, 1.8),
-    (7.2, 17.4, 2.5, 1.8),
-    (10.2, 17.4, 2.5, 1.8),
-    # South-West & South-East blocks (overflow for 25..32+ repos)
-    (0.8, 15.2, 1.8, 1.8),
-    (3.0, 15.2, 1.8, 1.8),
-    (15.2, 15.2, 1.8, 1.8),
-    (17.4, 15.2, 1.8, 1.8),
-    (0.8, 17.4, 1.8, 1.8),
-    (3.0, 17.4, 1.8, 1.8),
-    (15.2, 17.4, 1.8, 1.8),
-    (17.4, 17.4, 1.8, 1.8),
+    # Mega flagship lots (largest codebases claim these first)
+    (7.0, 7.0, 3.6, 3.6),   # Center Mega #1 (up to 3.6x3.6)
+    (7.0, 1.0, 3.4, 3.4),   # North-Center Mega #2 (up to 3.4x3.4)
+    (7.0, 15.2, 2.8, 2.8),  # South-Center Flagship #3 (up to 2.8x2.8)
+    # Center block secondary lots
+    (10.9, 7.0, 2.1, 2.8),
+    (7.0, 10.9, 3.6, 2.1),
+    (10.9, 10.2, 2.1, 2.8),
+    # North-Center & South-Center secondary lots
+    (10.8, 0.7, 2.2, 1.9),
+    (10.8, 2.9, 2.2, 2.0),
+    (10.2, 15.1, 2.7, 2.0),
+    (10.2, 17.4, 2.7, 1.9),
+    # Center-East block (x: 15.0..19.4, y: 7.0..13.0)
+    (15.1, 7.1, 2.0, 2.6),
+    (17.4, 7.1, 2.0, 2.6),
+    (15.1, 10.1, 2.0, 2.6),
+    (17.4, 10.1, 2.0, 2.6),
+    # North-West block (x: 0.6..5.0, y: 0.6..5.0)
+    (0.7, 0.7, 1.9, 1.9),
+    (3.0, 0.7, 1.9, 1.9),
+    (0.7, 3.0, 1.9, 1.9),
+    (3.0, 3.0, 1.9, 1.9),
+    # North-East block (x: 15.0..19.4, y: 0.6..5.0)
+    (15.1, 0.7, 1.9, 1.9),
+    (17.4, 0.7, 1.9, 1.9),
+    (15.1, 3.0, 1.9, 1.9),
+    (17.4, 3.0, 1.9, 1.9),
+    # South-West & South-East blocks (overflow for 23..30 repos)
+    (0.7, 15.1, 1.9, 1.9),
+    (3.0, 15.1, 1.9, 1.9),
+    (15.1, 15.1, 1.9, 1.9),
+    (17.4, 15.1, 1.9, 1.9),
+    (0.7, 17.4, 1.9, 1.9),
+    (3.0, 17.4, 1.9, 1.9),
+    (15.1, 17.4, 1.9, 1.9),
+    (17.4, 17.4, 1.9, 1.9),
 ]
 
 ARCHETYPES = [
@@ -206,8 +204,8 @@ def collect_campus() -> dict:
                 "stars": int(r.get("stargazers_count", 0)),
             }
         )
-    # Sort so biggest/most-active repos claim the central flagship blocks
-    buildings.sort(key=lambda b: (b["commits"] * 3 + math.log1p(b["size_kb"]) * 4), reverse=True)
+    # Sort by codebase size first (commits as tiebreaker) so largest repos claim the mega flagship lots
+    buildings.sort(key=lambda b: (b["size_kb"], b["commits"]), reverse=True)
     return {
         "login": user.get("login", USER),
         "total_repos": len(own),
@@ -433,7 +431,7 @@ def draw_unique_building(
         top_z = rh + 0.2
 
     elif archetype == "clock_tower":
-        ch = max(h, 4.4)
+        ch = round(max(h * 1.12, 1.6), 2)
         cw, cd = min(w, 1.3), min(d, 1.3)
         cx, cy = x + (w - cw) * 0.5, y + (d - cd) * 0.5
         out.append(box(cx, cy, 0, cw, cd, ch, roof, left, right, st) + windows(p, cx, cy, 0, cw, cd, ch * 0.64, seed))
@@ -637,17 +635,18 @@ def render_campus_svg(data: dict, dark: bool) -> str:
     labels: list[str] = []
 
     b_list = data["buildings"]
-    max_commits = max((b["commits"] for b in b_list), default=1)
-    max_size = max((b["size_kb"] for b in b_list), default=1)
 
     for idx, b in enumerate(b_list[: len(LOTS)]):
         lx, ly, max_w, max_d = LOTS[idx]
-        size_ratio = math.log1p(b["size_kb"]) / max(1.0, math.log1p(max_size))
-        comm_ratio = math.log1p(b["commits"]) / max(1.0, math.log1p(max_commits))
+        # Absolute codebase-size scaling (anchored to real KB, independent of other repos)
+        # ~0-10 KB -> ~0.85 tiles; ~100 KB -> ~1.55; ~3,000 KB -> ~2.48; ~80,000 KB -> ~3.55 tiles
+        size_score = min(1.0, (math.log10(max(1, b["size_kb"]) + 1) / 5.0) ** 1.35)
+        w = round(min(max_w, 0.72 + 2.88 * size_score), 2)
+        d = round(min(max_d, 0.72 + 2.78 * size_score), 2)
 
-        w = round(1.12 + (max_w - 1.12) * (0.35 + 0.65 * size_ratio), 2)
-        d = round(1.12 + (max_d - 1.12) * (0.35 + 0.65 * size_ratio), 2)
-        h = round(1.7 + 5.1 * (0.20 + 0.80 * comm_ratio), 2)
+        # Absolute commit-to-floor scaling: +1 floor per 5 commits (1 floor min, 11 floors max)
+        floors = min(11, 1 + (b["commits"] // 5))
+        h = round(0.95 + (floors - 1) * 0.78, 2)
 
         bx = lx + (max_w - w) * 0.5
         by = ly + (max_d - d) * 0.5
@@ -756,7 +755,7 @@ def render_campus_svg(data: dict, dark: bool) -> str:
 
     login = html.escape(data["login"])
     subtitle = html.escape(
-        f"{len(b_list)} buildings = {data['total_repos']} repos  |  footprint = codebase size  |  height = commits"
+        f"{len(b_list)} buildings = {data['total_repos']} repos  |  footprint = codebase KB  |  +1 floor / 5 commits"
     )
     updated = html.escape(data["updated"])
 
